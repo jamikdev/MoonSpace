@@ -1,0 +1,27 @@
+[package]
+name = "moodspace"
+version = "0.1.0"
+description = "MoodSpace — a premium desktop mood journaling app."
+authors = ["MoodSpace"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+# The library that holds the Tauri app builder + commands.
+name = "moodspace_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+[features]
+# This feature is used for production builds where `devUrl` is not used.
+custom-protocol = ["tauri/custom-protocol"]
